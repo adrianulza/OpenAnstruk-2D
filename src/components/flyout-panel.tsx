@@ -289,14 +289,20 @@ export function FlyoutPanel({
         "absolute top-3 left-3 right-3 bg-white rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.12)] border border-gray-100 z-20",
         wide ? "md:right-auto md:w-[515px]" : medium ? "sm:right-auto sm:w-[355px]" : "sm:right-auto sm:w-[215px]",
         "animate-in fade-in slide-in-from-left-2 duration-150 ease-out",
-        "flex flex-col max-h-[calc(100dvh-5rem)]"
+        // Relative to <main>, the box this panel is positioned in: 12px clear
+        // at top and bottom. A viewport-based calc ignored the status bar and
+        // let <main>'s overflow-hidden cut off the last 13px of the scroller.
+        "flex flex-col max-h-[calc(100%-1.5rem)]"
       )}
     >
       <div className="p-3 flex items-center justify-between shrink-0">
         <span className="font-medium text-sm" style={{ color: FLYOUT_PANEL_COLORS.headerFont }}>{getToolTitle(activeTool, activeTab)}</span>
         <button
           onClick={onClose}
-          className="text-gray-400 hover:text-gray-600 transition-colors p-0.5 rounded hover:bg-gray-100"
+          aria-label="Close panel"
+          // An 18px glyph box was the only way out of a panel that spans a
+          // portrait phone's canvas; touch gets a 30px target without a shift.
+          className="text-gray-400 hover:text-gray-600 transition-colors p-0.5 rounded hover:bg-gray-100 pointer-coarse:p-2 pointer-coarse:-m-1.5"
         >
           <X size={14} />
         </button>

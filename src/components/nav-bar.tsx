@@ -197,21 +197,28 @@ export function NavBar({
 
   return (
     <header className="bg-white border-b border-gray-200">
-      <div className="relative h-11 flex items-center px-4">
+      {/* ⚠ The right end is not ours below lg: on the deployed site the Worker
+          injects the account avatar (public/account.js, 36px at right:14px)
+          over it, z-index on top. `max-lg:pr-[52px]` keeps the tabs out from under
+          it — without that it swallowed taps on "Live" on a portrait phone. */}
+      <div className="relative h-11 flex items-center px-4 max-sm:pl-2 max-lg:pr-[52px]">
 
-        {/* Logo — anchored left */}
-        <a href="/" className="shrink-0 hover:opacity-80 transition-opacity">
+        {/* Logo — anchored left. Below md there is no room for it beside the
+            tabs; it used to sit underneath them. */}
+        <a href="/" className="shrink-0 hover:opacity-80 transition-opacity max-md:hidden">
           <img src="/OpenAnstruk-2DLabel_BgNVInter.svg" alt="OpenAnstruk Logo" style={{ height: "32px", width: "auto" }} />
         </a>
 
-        {/* Tabs + File — absolute-centred as a group */}
-        <nav className="absolute left-1/2 -translate-x-1/2 flex items-center">
+        {/* Tabs + File — absolute-centred as a group from lg up. Below lg they
+            are centred in the space the logo leaves, so they cannot overlap
+            it; if a very narrow screen still cannot fit them, they scroll. */}
+        <nav className="flex items-center max-lg:flex-1 max-lg:min-w-0 max-lg:justify-center-safe max-lg:overflow-x-auto scrollbar-hide lg:absolute lg:left-1/2 lg:-translate-x-1/2">
           {/* File tab-style button */}
           <button
             ref={btnRef}
             onClick={fileOpen ? close : openDropdown}
             className={cn(
-              "relative flex items-center gap-1 px-2 sm:px-6 h-11 text-sm font-medium transition-colors",
+              "relative flex items-center gap-1 shrink-0 px-1 sm:px-3 lg:px-6 h-11 text-sm max-sm:text-[13px] font-medium transition-colors",
               fileOpen ? "text-[#1a2f5e]" : "text-gray-500 hover:text-gray-700"
             )}
           >
@@ -243,7 +250,7 @@ export function NavBar({
               <button
                 onClick={() => onTabChange(tab)}
                 className={cn(
-                  "relative px-2 sm:px-6 h-11 text-sm font-medium transition-colors",
+                  "relative shrink-0 px-1 sm:px-3 lg:px-6 h-11 text-sm max-sm:text-[13px] font-medium transition-colors",
                   activeTab === tab
                     ? "text-[#1a2f5e]"
                     : "text-gray-500 hover:text-gray-700"

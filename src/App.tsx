@@ -1555,7 +1555,9 @@ export default function App() {
   const memberCount = Object.keys(model.members).length
 
   return (
-    <div className="relative h-screen w-screen flex flex-col overflow-hidden bg-[#F0F2F5]">
+    // dvh, not vh: a phone's 100vh is the height with the URL bar retracted,
+    // which put the status bar and the foot of the tool rail behind it.
+    <div className="relative h-screen supports-[height:100dvh]:h-dvh w-screen flex flex-col overflow-hidden bg-[#F0F2F5]">
       {showMobileModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50">
           <div className="bg-white rounded-2xl shadow-2xl px-8 py-10 flex flex-col items-center text-center" style={{ width: '92vw' }}>
