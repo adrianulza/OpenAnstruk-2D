@@ -81,31 +81,39 @@ export function StatusBar({
   const statusStyle = STATUS_STYLE[status]
 
   return (
-    <footer className="h-9 bg-white border-t border-gray-200 flex items-center px-4 text-xs">
+    // Phones get a 28px band, below the 44px top bar. Below md (portrait, and
+    // small landscape phones) the full labels need ~600px, so the band drops
+    // to N / M / status dot / X Y / settings icon — it used to run 140px off a
+    // portrait screen, taking Settings with it. Nothing may wrap: a wrapped
+    // label overflowed the band's height.
+    <footer className="h-9 max-lg:h-7 bg-white border-t border-gray-200 flex items-center px-4 max-md:px-2 text-xs max-lg:text-[11px] whitespace-nowrap overflow-hidden">
       {/* Left section - Model info */}
-      <div className="flex items-center gap-6 text-[#1e293b]">
-        <span>
-          <span className="text-gray-500">NODES:</span>{" "}
+      <div className="flex items-center gap-6 max-lg:gap-4 max-md:gap-2.5 text-[#1e293b]">
+        <span title={`${nodes} nodes`}>
+          <span className="text-gray-500 max-md:hidden">NODES:</span>
+          <span className="text-gray-500 md:hidden">N</span>{" "}
           <span className="font-medium">{nodes}</span>
         </span>
-        <span>
-          <span className="text-gray-500">MEMBERS:</span>{" "}
+        <span title={`${members} members`}>
+          <span className="text-gray-500 max-md:hidden">MEMBERS:</span>
+          <span className="text-gray-500 md:hidden">M</span>{" "}
           <span className="font-medium">{members}</span>
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="text-gray-500">STATUS:</span>
+          <span className="text-gray-500 max-md:hidden">STATUS:</span>
           <button
             type="button"
             onClick={onStatusClick}
+            aria-label={`Status: ${statusStyle.label.toLowerCase()} — view analysis issues`}
             className={cn(
-              "flex items-center gap-1 font-medium rounded px-1 -mx-1",
+              "flex items-center gap-1 font-medium rounded px-1 -mx-1 max-md:p-1.5 max-md:-m-1.5",
               "hover:bg-gray-100 transition-colors cursor-pointer",
               statusStyle.text,
             )}
-            title="Click to view analysis issues"
+            title={`${statusStyle.label} — click to view analysis issues`}
           >
             <span className={cn("w-2 h-2 rounded-full", statusStyle.bg)} />
-            {statusStyle.label}
+            <span className="max-md:hidden">{statusStyle.label}</span>
           </button>
           {/* A short run should not flash a chip: it fades in only after 150 ms. */}
           {analysing && (
@@ -113,24 +121,28 @@ export function StatusBar({
               className="flex items-center gap-1 font-medium text-[#2563eb] opacity-0"
               style={{ animation: "analysing-in 0s linear 150ms forwards" }}
               role="status"
+              aria-label="Analysing"
             >
               <Loader2 size={12} className="animate-spin" />
-              ANALYSING…
+              <span className="max-md:hidden">ANALYSING…</span>
             </span>
           )}
         </span>
       </div>
 
-      <div className="flex-1" />
+      <div className="flex-1 min-w-2" />
 
       {/* Right section - Controls */}
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-3 font-mono text-[#1e293b]">
+      <div className="flex items-center gap-4 max-md:gap-1.5">
+        <div className="flex items-center gap-3 max-md:gap-2 font-mono text-[#1e293b]">
           <span>
-            <span className="text-gray-400">X:</span> {(cursorX * coordScale).toFixed(lenUnit === "mm" ? 0 : 3)} {lenUnit}
+            <span className="text-gray-400">X<span className="max-md:hidden">:</span></span>{" "}
+            {(cursorX * coordScale).toFixed(lenUnit === "mm" ? 0 : 3)}
+            <span className="max-md:hidden"> {lenUnit}</span>
           </span>
           <span>
-            <span className="text-gray-400">Y:</span> {(cursorY * coordScale).toFixed(lenUnit === "mm" ? 0 : 3)} {lenUnit}
+            <span className="text-gray-400">Y<span className="max-md:hidden">:</span></span>{" "}
+            {(cursorY * coordScale).toFixed(lenUnit === "mm" ? 0 : 3)} {lenUnit}
           </span>
         </div>
 
@@ -139,10 +151,11 @@ export function StatusBar({
             <Button
               variant="ghost"
               size="sm"
-              className="h-7 px-2 text-xs text-gray-500 hover:bg-gray-100 gap-1.5"
+              aria-label="Settings"
+              className="h-7 max-lg:h-6 px-2 max-md:px-1.5 text-xs max-lg:text-[11px] text-gray-500 hover:bg-gray-100 gap-1.5"
             >
               <Grid3X3 size={14} />
-              Settings
+              <span className="max-md:hidden">Settings</span>
             </Button>
           </PopoverTrigger>
           <PopoverContent side="top" align="end" collisionPadding={8} className="w-56 p-0 max-h-[80dvh] overflow-y-auto">
