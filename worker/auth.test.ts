@@ -73,6 +73,11 @@ describe('profile form', () => {
   it('accepts and trims', () => {
     expect(parseProfile(ok, 2026)).toEqual({ name: 'Ulza', birth_year: 1999, occupation: 'Mahasiswa', institution: 'USK' })
   })
+  it('replaces control characters with a space', () => {
+    // NUL, BEL, ESC, DEL and a C1 control (U+0085) — none may reach the CSV export.
+    const name = 'Ul\u0000za\u0007\u001b Adri\u007fan\u0085X'
+    expect(parseProfile({ ...ok, name }, 2026)).toMatchObject({ name: 'Ul za Adri an X' })
+  })
   it('keeps "Lainnya" with its text', () => {
     expect(parseProfile({ ...ok, occupation: 'Lainnya', occupation_other: 'Drafter' }, 2026)).toMatchObject({ occupation: 'Lainnya: Drafter' })
     expect(typeof parseProfile({ ...ok, occupation: 'Lainnya' }, 2026)).toBe('string')

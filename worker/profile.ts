@@ -16,7 +16,7 @@ export const OCCUPATIONS = [
 export interface Profile { name: string; birth_year: number; occupation: string; institution: string }
 
 const clean = (v: unknown, max: number) =>
-  typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : ''
+  typeof v === 'string' ? v.replace(/\p{Cc}/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : ''
 
 /** The profile in `body`, or a message (Indonesian, shown to the user) saying what is wrong. */
 export function parseProfile(body: Record<string, unknown>, year = new Date().getUTCFullYear()): Profile | string {
