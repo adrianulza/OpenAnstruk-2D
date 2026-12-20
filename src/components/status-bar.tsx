@@ -86,7 +86,13 @@ export function StatusBar({
     // to N / M / status dot / X Y / settings icon — it used to run 140px off a
     // portrait screen, taking Settings with it. Nothing may wrap: a wrapped
     // label overflowed the band's height.
-    <footer className="h-9 max-lg:h-7 bg-white border-t border-gray-200 flex items-center px-4 max-md:px-2 text-xs max-lg:text-[11px] whitespace-nowrap overflow-hidden">
+    //
+    // ⚠ "Phone" is a touch screen, not a width: a phone in landscape can report
+    // 1100px and got the desktop band. And on a touch screen the band takes
+    // the canvas grey, not white — Android Chrome paints the gesture-bar strip
+    // below the page in the page's bottom colour, so a white band merged with
+    // it into one tall white block.
+    <footer className="h-9 max-lg:h-7 pointer-coarse:h-7 bg-white pointer-coarse:bg-[#F0F2F5] border-t border-gray-200 flex items-center px-4 max-md:px-2 text-xs max-lg:text-[11px] pointer-coarse:text-[11px] whitespace-nowrap overflow-hidden">
       {/* Left section - Model info */}
       <div className="flex items-center gap-6 max-lg:gap-4 max-md:gap-2.5 text-[#1e293b]">
         <span title={`${nodes} nodes`}>
@@ -152,7 +158,7 @@ export function StatusBar({
               variant="ghost"
               size="sm"
               aria-label="Settings"
-              className="h-7 max-lg:h-6 px-2 max-md:px-1.5 text-xs max-lg:text-[11px] text-gray-500 hover:bg-gray-100 gap-1.5"
+              className="h-7 max-lg:h-6 pointer-coarse:h-6 px-2 max-md:px-1.5 text-xs max-lg:text-[11px] pointer-coarse:text-[11px] text-gray-500 hover:bg-gray-100 gap-1.5"
             >
               <Grid3X3 size={14} />
               <span className="max-md:hidden">Settings</span>
